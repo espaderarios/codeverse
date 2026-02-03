@@ -165,3 +165,22 @@ export default async function LessonPage({ params }: PageProps) {
     </div>
   );
 }
+
+export async function generateStaticParams() {
+  const params: Array<{ id: string; lessonId: string }> = [];
+  
+  languages.forEach((language) => {
+    language.roadmap.forEach((level) => {
+      level.topics.forEach((topic) => {
+        topic.lessons.forEach((lesson) => {
+          params.push({
+            id: language.id,
+            lessonId: lesson.id,
+          });
+        });
+      });
+    });
+  });
+  
+  return params;
+}

@@ -105,6 +105,15 @@ export const languageCategories: LanguageCategory[] = [
 ];
 
 export const languages: Language[] = [
+  {
+    id: 'python',
+    name: 'Python',
+    description: 'Versatile language perfect for beginners, data science, and web development',
+    category: 'programming-fundamentals',
+    difficulty: 'beginner',
+    icon: '🐍',
+    color: 'bg-blue-500',
+    roadmap: [
       {
         level: 'beginner',
         topics: [

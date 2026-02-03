@@ -97,3 +97,9 @@ export default async function LanguagePage({ params }: PageProps) {
     </div>
   );
 }
+
+export async function generateStaticParams() {
+  return languages.map((language) => ({
+    id: language.id,
+  }));
+}
