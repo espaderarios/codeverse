@@ -18,6 +18,11 @@ function normalizeOutput(lines: string[]) {
   return lines.map((line) => line.trim()).join("\n");
 }
 
+function isHtmlSnippet(code: string) {
+  const trimmed = code.trim();
+  return trimmed.startsWith("<") || trimmed.startsWith("<!DOCTYPE");
+}
+
 function runJavaScript(code: string) {
   const logs: string[] = [];
   const originalLog = console.log;
@@ -83,6 +88,15 @@ export default function PracticeExerciseEditor({
       setResult({
         status: "error",
         message: "Automatic checking is currently available for JavaScript only.",
+      });
+      return;
+    }
+
+    if (isHtmlSnippet(code) || isHtmlSnippet(exercise.solution)) {
+      setResult({
+        status: "error",
+        message:
+          "This exercise includes HTML/DOM markup and can't be auto-checked here. Run it in a browser instead.",
       });
       return;
     }
