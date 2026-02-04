@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import { languages } from '@/data/languages';
 import Link from 'next/link';
+import PracticeExerciseEditor from '@/components/PracticeExerciseEditor';
 
 interface PageProps {
   params: Promise<{
@@ -143,6 +144,11 @@ export default async function LessonPage({ params }: PageProps) {
                         </pre>
                       </div>
                     </details>
+
+                    <PracticeExerciseEditor
+                      exercise={exercise}
+                      languageId={language.id}
+                    />
                   </div>
                 ))}
               </div>
